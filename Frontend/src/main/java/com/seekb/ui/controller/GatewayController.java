@@ -33,7 +33,7 @@ public class GatewayController {
     @Value("${feedback.url}")
     private String feedbackUrl;
 
-    // --- Authentication ---
+    // Authentication
 
     @GetMapping("/")
     public String index() {
@@ -41,7 +41,8 @@ public class GatewayController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestParam String username, @RequestParam String password, HttpSession session, Model model) {
+    public String login(@RequestParam String username, @RequestParam String password, HttpSession session,
+            Model model) {
         if ("admin".equals(username) && "admin@123".equals(password)) {
             session.setAttribute("role", "ADMIN");
             return "redirect:/admin";
@@ -59,12 +60,13 @@ public class GatewayController {
         return "redirect:/";
     }
 
-    // --- Admin Views ---
+    // Admin Views
 
     @GetMapping("/admin")
     public String admin(HttpSession session, Model model) {
-        if (!"ADMIN".equals(session.getAttribute("role"))) return "redirect:/";
-        
+        if (!"ADMIN".equals(session.getAttribute("role")))
+            return "redirect:/";
+
         try {
             List documents = restTemplate.getForObject(ingestionUrl + "/ingest/all", List.class);
             model.addAttribute("documents", documents);
@@ -76,7 +78,8 @@ public class GatewayController {
 
     @PostMapping("/admin/upload")
     public String upload(@RequestParam("file") MultipartFile file, HttpSession session, Model model) {
-        if (!"ADMIN".equals(session.getAttribute("role"))) return "redirect:/";
+        if (!"ADMIN".equals(session.getAttribute("role")))
+            return "redirect:/";
 
         try {
             // Save to temp file
@@ -86,55 +89,59 @@ public class GatewayController {
             // Forward to Ingestion Layer
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-            
+
             MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
             body.add("file", new FileSystemResource(tempFile));
-            
+
             HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
             String response = restTemplate.postForObject(ingestionUrl + "/ingest", requestEntity, String.class);
-            
+
             model.addAttribute("message", "Success: " + response);
             tempFile.delete();
         } catch (Exception e) {
             model.addAttribute("message", "Failure: " + e.getMessage());
         }
-        
+
         return admin(session, model);
     }
 
     @PostMapping("/admin/delete")
     public String delete(@RequestParam String name, HttpSession session, Model model) {
-        if (!"ADMIN".equals(session.getAttribute("role"))) return "redirect:/";
-        
+        if (!"ADMIN".equals(session.getAttribute("role")))
+            return "redirect:/";
+
         try {
             restTemplate.delete(ingestionUrl + "/ingest/" + name);
             model.addAttribute("message", "Document forgotten: " + name);
         } catch (Exception e) {
             model.addAttribute("message", "Deletion failed: " + e.getMessage());
         }
-        
+
         return admin(session, model);
     }
 
-    // --- User Views ---
+    // User Views
 
     @GetMapping("/chat")
     public String chat(HttpSession session) {
-        if (session.getAttribute("role") == null) return "redirect:/";
+        if (session.getAttribute("role") == null)
+            return "redirect:/";
         return "chat";
     }
 
     @PostMapping("/chat/ask")
     @ResponseBody
     public Map ask(@RequestBody Map<String, String> request, HttpSession session) {
-        if (session.getAttribute("role") == null) return Map.of("answer", "Session Expired.");
+        if (session.getAttribute("role") == null)
+            return Map.of("answer", "Session Expired.");
         return restTemplate.postForObject(reasoningUrl + "/query/ask", request, Map.class);
     }
 
     @PostMapping("/chat/feedback")
     @ResponseBody
     public Map submitFeedback(@RequestBody Map<String, Object> request, HttpSession session) {
-        if (session.getAttribute("role") == null) return Map.of("error", "Unauthorized");
+        if (session.getAttribute("role") == null)
+            return Map.of("error", "Unauthorized");
         return restTemplate.postForObject(feedbackUrl + "/feedback/save", request, Map.class);
     }
 }
