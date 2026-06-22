@@ -21,7 +21,7 @@ public class QueryController {
      */
     @GetMapping("/search")
     public ResponseEntity<List<Chunk>> search(@RequestParam("q") String query,
-                                             @RequestParam(value = "limit", defaultValue = "5") int limit) {
+            @RequestParam(value = "limit", defaultValue = "5") int limit) {
         try {
             return ResponseEntity.ok(searchService.search(query, limit));
         } catch (Exception e) {

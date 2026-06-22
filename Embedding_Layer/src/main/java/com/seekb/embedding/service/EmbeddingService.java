@@ -1,4 +1,4 @@
-// EmbeddingService — fetches PENDING chunks, runs 4-thread ExecutorService, saves vectors to FAISS flat index
+// EmbeddingService - fetches PENDING chunks, runs 4-thread ExecutorService, saves vectors to FAISS flat index
 package com.seekb.embedding.service;
 
 import com.seekb.embedding.client.OllamaClient;

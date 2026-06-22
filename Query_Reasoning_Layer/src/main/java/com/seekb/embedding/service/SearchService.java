@@ -47,7 +47,6 @@ public class SearchService {
             chunk.setText(rs.getString("text"));
             chunk.setStatus(rs.getString("status"));
             chunk.setConfidence(rs.getDouble("confidence"));
-            // Note: embedding column (vector) is ignored in the mapping to avoid complexity
             return chunk;
         }, vectorStr, limit);
     }
@@ -66,7 +65,7 @@ public class SearchService {
         }
 
         // 2. Retrieval (Search for context)
-        List<Chunk> topChunks = search(query, 5); // Increased for better coverage
+        List<Chunk> topChunks = search(query, 5);
 
         String context = "";
         List<String> sources = List.of();
