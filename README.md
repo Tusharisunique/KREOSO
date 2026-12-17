@@ -1,6 +1,6 @@
 # KREOSO
 
-**Self-Evolving Enterprise Knowledge Brain** — A modular Java & Spring Boot RAG platform combining local Ollama inference, `pgvector` HNSW semantic search, confidence-scored reasoning, and human-in-the-loop feedback capture.
+**Self-Evolving Enterprise Knowledge Brain** - A modular Java & Spring Boot RAG platform combining local Ollama inference, `pgvector` HNSW semantic search, confidence-scored reasoning, and human-in-the-loop feedback capture.
 
 [![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/17/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
